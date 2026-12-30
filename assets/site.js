@@ -1,6 +1,6 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Hero: every dot is one tool used in one project, read from the page itself.
+// Tools chart: every dot is one tool used in one project, read from the page itself.
 {
   const svg = document.getElementById('dots');
   const note = document.getElementById('note');
@@ -70,7 +70,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const buttons = document.querySelectorAll('.stages [data-stage]');
   const play = document.getElementById('play');
-  let stage = 2, tour = -1, timer = null, playing = false, pinned = false;
+  let stage = 2, tour = -1, timer = null, playing = false, pinned = false, inView = false;
 
   const light = (match, project = -1, type = -1) => {
     svg.classList.add('focus');
@@ -115,7 +115,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const queue = wait => {
     clearTimeout(timer);
     if (playing) timer = setTimeout(() => {
-      if (!document.hidden) step();
+      if (inView && !document.hidden) step();
       queue(tour >= 0 ? 1700 : 2600);
     }, wait);
   };
@@ -166,7 +166,7 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (e.pointerType !== 'mouse') queue(9000); // A mouse resumes the show when it leaves.
     });
   });
-  document.querySelector('.hero figure').addEventListener('pointerleave', e => {
+  document.querySelector('.tools-map figure').addEventListener('pointerleave', e => {
     if (e.pointerType !== 'mouse') return;
     pinned = false;
     tour = -1;
@@ -179,7 +179,10 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     play.hidden = true;
   } else {
     show(0);
-    setPlaying(true);
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !playing && play.textContent === 'Pause') setPlaying(true);
+    }, { threshold: 0.3 }).observe(svg);
   }
 }
 

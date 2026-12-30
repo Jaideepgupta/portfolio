@@ -63,7 +63,20 @@ section,footer{padding:clamp(56px,6vw,112px) var(--gutter)}
 .top nav [aria-current]{box-shadow:inset 0 -3px var(--gold)}
 .top .cv{background:none;border-color:var(--blue);color:#f2f5fa}
 
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--gap);min-height:min(860px,calc(100svh - 64px));padding-block:32px 48px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--gap);min-height:min(940px,calc(100svh - 64px));padding-block:32px 48px}
+.hero{position:relative;overflow:hidden}
+.hero .intro,.hero figure{position:relative}
+.hero .intro{pointer-events:none}
+.hero .intro a{pointer-events:auto}
+#particles{position:absolute;inset:0;width:100%;height:100%}
+#stage{height:min(64vh,46vw);cursor:grab;touch-action:pan-y;user-select:none}
+#stage:active{cursor:grabbing}
+.hint{text-align:center;color:#b3c0d8;font-size:15px}
+.hint .touch{display:none}
+@media(hover:none){.hint .mouse{display:none}.hint .touch{display:inline}}
+@media(prefers-reduced-motion:reduce){.hint{visibility:hidden}}
+.tools-map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--gap);align-items:center}
+.tools-map>div p{margin-top:18px;color:#b3c0d8;max-width:44ch}
 .intro{display:grid;gap:22px}
 .intro p{font-size:clamp(17px,1.25vw,22px);color:#b3c0d8;max-width:44ch}
 .intro .open{color:var(--gold);font-weight:600}
@@ -228,8 +241,9 @@ footer{display:grid;gap:24px;justify-items:start}
   html{scroll-padding-top:124px}
 }
 @media(max-width:800px){
-  .hero,.skills,.jobs>li,.jobs ul{grid-template-columns:minmax(0,1fr)}
+  .hero,.tools-map,.skills,.jobs>li,.jobs ul{grid-template-columns:minmax(0,1fr)}
   .hero{min-height:0}
+  #stage{height:88vw;max-height:520px}
 }
 @media(max-width:600px){
   .card:not(.feature),.card:nth-of-type(-n+9):not(.feature),.filtered .card:not(.feature){grid-column:1/-1}
@@ -238,7 +252,7 @@ footer{display:grid;gap:24px;justify-items:start}
   .bookings div{display:grid;grid-template-columns:1fr auto;align-items:center}
   .bookings p{grid-area:1/2/3/3;margin:0}
   #dots .by-project{display:none}#dots .by-type{font-size:25px}
-  .stages{gap:2px}.stages button{padding-inline:12px}.stages .play{margin-left:0}
+  .stages{gap:2px}.stages button{padding-inline:9px;font-size:15px;white-space:nowrap}.stages .play{margin-left:0}
   .demos th,.demos td{padding-right:10px;font-size:14px}
   .about dl{grid-template-columns:auto auto;justify-content:start;column-gap:48px}
   .star{gap:12px}.star li{padding:8px 10px;font-size:15px}

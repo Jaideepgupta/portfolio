@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jaideep Gupta, Tableau Developer</title>
-  <meta name="claude:search" content="A personal portfolio website for Jaideep Gupta, Tableau Developer and Analytics Engineer. Visitors read client case studies, filter projects by tool, and find experience, skills, certificates and contact links. Navy, blue and gold, with a moving dot chart of tools by project and two interactive data-modelling demos.">
+  <meta name="claude:search" content="A personal portfolio website for Jaideep Gupta, Tableau Developer and Analytics Engineer. Visitors read client case studies, filter projects by tool, and find experience, skills, certificates and contact links. Navy, blue and gold, with an animated 3D particle hero that forms initials, a star schema and a bar chart, a dot chart of tools by project, and two interactive data-modelling demos.">
   <meta name="description" content="Tableau Developer and Analytics Engineer in Noida, India. 4+ years in BI, 50+ dashboards, and the data models and pipelines behind them.">
   <meta property="og:title" content="Jaideep Gupta, Tableau Developer and Analytics Engineer">
   <meta property="og:description" content="Client work, dashboards and data platforms.">
@@ -32,6 +32,7 @@
 
   <main id="main">
     <section class="hero navy" id="home">
+      <canvas id="particles" role="img" aria-label="Thousands of particles forming the letters JD, then a swirl of raw data, a star schema and a bar chart"></canvas>
       <div class="intro">
         <h1>I build Tableau dashboards, and the data models behind them</h1>
         <p>Tableau Developer and Analytics Engineer with 4+ years in BI, based in Noida, India.</p>
@@ -39,13 +40,14 @@
         <p class="links"><a class="btn gold" href="#try-it">Try the live demos</a> <a class="btn line" href="#client-work">Client work</a> <a class="btn line" href="https://www.linkedin.com/in/guptajaideep/">LinkedIn</a> <a class="btn line" href="https://github.com/Jaideepgupta">GitHub</a></p>
       </div>
       <figure>
-        <svg id="dots" viewBox="0 0 760 500" role="img" aria-label="Dot chart of the tools used in each of the 16 projects on this page, grouped by type of tool"></svg>
-        <p class="note" id="note"><b>Each dot is a tool I used in one of 16 projects.</b> Point at one, or tap it.</p>
-        <div class="stages" role="group" aria-label="Show the points as">
-          <button type="button" data-stage="0" aria-pressed="false">Raw</button>
-          <button type="button" data-stage="1" aria-pressed="false">Modelled</button>
-          <button type="button" data-stage="2" aria-pressed="true">Charted</button>
-          <button type="button" id="play" class="play">Pause</button>
+        <div id="stage"></div>
+        <p class="hint"><span class="mouse">Move your mouse through it. Drag to spin it, click to scatter it.</span><span class="touch">Tap to scatter it. Swipe sideways to spin it.</span></p>
+        <div class="stages" role="group" aria-label="Show the particles as">
+          <button type="button" data-shape="jd" aria-pressed="true">JD</button>
+          <button type="button" data-shape="raw" aria-pressed="false">Raw</button>
+          <button type="button" data-shape="modelled" aria-pressed="false">Modelled</button>
+          <button type="button" data-shape="charted" aria-pressed="false">Charted</button>
+          <button type="button" id="hero-pause" class="play">Pause</button>
         </div>
       </figure>
     </section>
@@ -294,6 +296,23 @@
       </ol>
     </section>
 
+    <section class="tools-map navy" id="tools-map" aria-label="Tools by project">
+      <div>
+        <h2>What I used, and where</h2>
+        <p>Sixteen projects and the tools behind each one, from the four client projects to the personal work above.</p>
+      </div>
+      <figure>
+        <svg id="dots" viewBox="0 0 760 500" role="img" aria-label="Dot chart of the tools used in each of the 16 projects on this page, grouped by type of tool"></svg>
+        <p class="note" id="note"><b>Each dot is a tool I used in one of 16 projects.</b> Point at one, or tap it.</p>
+        <div class="stages" role="group" aria-label="Group the dots">
+          <button type="button" data-stage="0" aria-pressed="false">Loose</button>
+          <button type="button" data-stage="1" aria-pressed="false">By project</button>
+          <button type="button" data-stage="2" aria-pressed="true">By type</button>
+          <button type="button" id="play" class="play">Pause</button>
+        </div>
+      </figure>
+    </section>
+
     <section class="skills" id="skills">
       <div>
         <h2>Skills</h2>
@@ -340,6 +359,7 @@
     </p>
   </footer>
   <a class="up" id="up" href="#home" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Home</a>
+  <script src="assets/hero.js"></script>
   <script src="assets/site.js"></script>
 </body>
 </html>
