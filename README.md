@@ -9,7 +9,7 @@ Plain HTML, CSS and JavaScript, with no build step or external dependencies.
 |---|---|
 | `index.html` | All page content |
 | `assets/site.css` | Layout, colours, light and dark themes |
-| `assets/site.js` | Hero dot chart and project filters |
+| `assets/site.js` | Hero dot chart, the two data-modelling demos (made-up data) and project filters |
 | `assets/img/` | Dashboard screenshots and architecture diagrams |
 | `Jaideep_Gupta_CV.pdf` | The CV behind the "Download CV" buttons |
 
