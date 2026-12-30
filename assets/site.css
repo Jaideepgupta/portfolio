@@ -68,11 +68,25 @@ section,footer{padding:clamp(56px,6vw,112px) var(--gutter)}
 .intro p{font-size:clamp(17px,1.25vw,22px);color:#b3c0d8;max-width:44ch}
 .intro .open{color:var(--gold);font-weight:600}
 .intro .links{max-width:none;margin-top:8px}
-#dots{display:block;width:100%;height:auto;max-height:66vh;overflow:visible}
-#dots g{transition:transform 1.1s cubic-bezier(.6,0,.2,1)}
-#dots circle{transition:transform .25s ease-out}
-#dots line{stroke:#3a4f7c;stroke-width:2;transition:opacity .5s}
-.stages{display:flex;justify-content:center;gap:8px;margin-top:16px}
+#dots{display:block;width:100%;height:auto;max-height:60vh;overflow:visible}
+#dots g{transition:transform 1.1s cubic-bezier(.6,0,.2,1);cursor:pointer}
+#dots circle{fill:var(--blue);transition:opacity .3s,r .3s,fill .3s}
+#dots .hit{fill:transparent}
+#dots text{fill:#cbd5e6;font:400 15px Plex,system-ui,sans-serif;opacity:0;transition:opacity .4s,fill .3s;pointer-events:none}
+#dots .by-type{font-size:20px;font-weight:600}
+#dots[data-stage="1"] .by-project,#dots[data-stage="2"] .by-type{opacity:1}
+#dots .gold circle:not(.hit){fill:var(--gold)}
+#dots.focus circle:not(.hit){opacity:.22}
+#dots.focus .on circle:not(.hit){opacity:1;r:13px}
+#dots.focus text:not(.on){fill:#7f90b3}
+#dots.focus text.on{fill:#fff}
+/* Loose data drifts until it is modelled. */
+#dots[data-stage="0"].moving circle:not(.hit){animation:drift 3.6s ease-in-out infinite alternate;animation-delay:var(--late)}
+@keyframes drift{from{transform:translate(-9px,6px)}to{transform:translate(9px,-7px)}}
+.note{min-height:3.2em;margin-top:14px;text-align:center;color:#cbd5e6;text-wrap:balance}
+.note b{color:#fff}
+.progress{position:absolute;inset:auto 0 0;height:3px;background:var(--gold);transform:scaleX(var(--read,0));transform-origin:left}
+.stages{display:flex;justify-content:center;gap:8px;margin-top:6px}
 .stages button,.filters button{min-height:44px;padding:6px 18px;border-radius:6px;font:600 16px Plex,system-ui,sans-serif;cursor:pointer;background:none}
 .stages button{border:2px solid transparent;color:#b3c0d8}
 .stages button:hover{color:#fff}
@@ -82,6 +96,12 @@ section,footer{padding:clamp(56px,6vw,112px) var(--gutter)}
 
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--gap);align-items:center;padding-block:clamp(48px,5vw,88px)}
 .about>p{font-size:clamp(20px,1.7vw,30px);line-height:1.4;max-width:38em}
+/* Sections rise into place as they are reached. site.js adds and removes this. */
+.wait{opacity:0;transform:translateY(36px)}
+.arrive{transition:opacity .7s ease-out,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--turn,0s)}
+.shot img{transition:transform .5s ease-out}
+.shot:hover img{transform:scale(1.04)}
+.card.found .shot{outline:4px solid var(--gold);outline-offset:4px}
 .about dl{display:grid;grid-template-columns:auto auto auto;gap:24px;justify-content:space-between}
 .about dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
 .about dd{font:700 clamp(30px,2.8vw,56px)/1.1 Bricolage,system-ui,sans-serif;white-space:nowrap}
@@ -101,6 +121,8 @@ section,footer{padding:clamp(56px,6vw,112px) var(--gutter)}
 .was li b{color:#fff}
 .was li+li{position:relative;margin-top:44px}
 .was li+li::before{content:"";position:absolute;left:8px;top:-34px;height:24px;border-left:2px solid var(--blue)}
+.was li+li::after{content:"";position:absolute;left:4px;top:-38px;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:load 1.8s ease-in infinite}
+@keyframes load{from{transform:none;opacity:0}20%{opacity:1}80%{opacity:1}to{transform:translateY(26px);opacity:0}}
 .star{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .star h5{font:600 clamp(20px,1.5vw,26px)/1.2 Bricolage,system-ui,sans-serif;margin-bottom:12px}
 .star li{padding:9px 14px;margin-bottom:6px;border-radius:5px;background:var(--gold);color:var(--navy);font-weight:600}
@@ -215,9 +237,10 @@ footer{display:grid;gap:24px;justify-items:start}
   .bookings{grid-template-columns:minmax(0,1fr)}
   .bookings div{display:grid;grid-template-columns:1fr auto;align-items:center}
   .bookings p{grid-area:1/2/3/3;margin:0}
+  #dots .by-project{display:none}#dots .by-type{font-size:25px}
   .stages{gap:2px}.stages button{padding-inline:12px}.stages .play{margin-left:0}
   .demos th,.demos td{padding-right:10px;font-size:14px}
   .about dl{grid-template-columns:auto auto;justify-content:start;column-gap:48px}
   .star{gap:12px}.star li{padding:8px 10px;font-size:15px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#dots *,.quarters i{transition:none!important}.bar i{animation:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#dots *,.quarters i,.shot img{transition:none!important}.bar i,.was li+li::after{animation:none}.was li+li::after{display:none}}

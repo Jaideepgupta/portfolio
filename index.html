@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jaideep Gupta, Tableau Developer</title>
-  <meta name="claude:search" content="A personal portfolio website for Jaideep Gupta, Tableau Developer and Analytics Engineer. Visitors read client case studies, filter projects by tool, and find experience, skills, certificates and contact links. Navy, blue and gold, with a dot chart that reshapes itself and two interactive data-modelling demos.">
+  <meta name="claude:search" content="A personal portfolio website for Jaideep Gupta, Tableau Developer and Analytics Engineer. Visitors read client case studies, filter projects by tool, and find experience, skills, certificates and contact links. Navy, blue and gold, with a moving dot chart of tools by project and two interactive data-modelling demos.">
   <meta name="description" content="Tableau Developer and Analytics Engineer in Noida, India. 4+ years in BI, 50+ dashboards, and the data models and pipelines behind them.">
   <meta property="og:title" content="Jaideep Gupta, Tableau Developer and Analytics Engineer">
   <meta property="og:description" content="Client work, dashboards and data platforms.">
@@ -16,10 +16,12 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top navy">
+    <span class="progress" aria-hidden="true"></span>
     <a class="name" href="#home">Jaideep Gupta</a>
     <nav aria-label="Sections">
       <a href="#home">Home</a>
       <a href="#client-work">Client work</a>
+      <a href="#try-it">Demos</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
@@ -34,10 +36,11 @@
         <h1>I build Tableau dashboards, and the data models behind them</h1>
         <p>Tableau Developer and Analytics Engineer with 4+ years in BI, based in Noida, India.</p>
         <p class="open">Open to Tableau and analytics engineering roles</p>
-        <p class="links"><a class="btn gold" href="#client-work">See client work</a> <a class="btn line" href="https://www.linkedin.com/in/guptajaideep/">LinkedIn</a> <a class="btn line" href="https://github.com/Jaideepgupta">GitHub</a></p>
+        <p class="links"><a class="btn gold" href="#try-it">Try the live demos</a> <a class="btn line" href="#client-work">Client work</a> <a class="btn line" href="https://www.linkedin.com/in/guptajaideep/">LinkedIn</a> <a class="btn line" href="https://github.com/Jaideepgupta">GitHub</a></p>
       </div>
       <figure>
-        <svg id="dots" viewBox="0 0 760 500" role="img" aria-label="The same data points shown scattered, arranged in a table, and stacked as a bar chart"></svg>
+        <svg id="dots" viewBox="0 0 760 500" role="img" aria-label="Dot chart of the tools used in each of the 16 projects on this page, grouped by type of tool"></svg>
+        <p class="note" id="note"><b>Each dot is a tool I used in one of 16 projects.</b> Point at one, or tap it.</p>
         <div class="stages" role="group" aria-label="Show the points as">
           <button type="button" data-stage="0" aria-pressed="false">Raw</button>
           <button type="button" data-stage="1" aria-pressed="false">Modelled</button>
@@ -50,9 +53,9 @@
     <section class="about" aria-label="About">
       <p>Most dashboard problems start upstream, in ingestion, modelling and data quality. So I fix the model as well as the chart, and I build tested dbt, Databricks and Kafka pipelines in my own projects.</p>
       <dl>
-        <div><dt>Dashboards built and maintained</dt><dd>50+</dd></div>
-        <div><dt>Stakeholders using them</dt><dd>40+</dd></div>
-        <div><dt>Average report generation time</dt><dd>8 to 3 min</dd></div>
+        <div><dt>Dashboards built and maintained</dt><dd data-from="0" data-to="50">50+</dd></div>
+        <div><dt>Stakeholders using them</dt><dd data-from="0" data-to="40">40+</dd></div>
+        <div><dt>Average report generation time</dt><dd>8 to <span data-from="8" data-to="3">3</span> min</dd></div>
       </dl>
     </section>
 
