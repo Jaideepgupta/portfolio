@@ -1,151 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jaideep Gupta | Data Analyst</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="script.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jaideep Gupta, Tableau Developer</title>
+  <meta name="claude:search" content="A personal portfolio website for Jaideep Gupta, Tableau Developer and Analytics Engineer. Visitors read client case studies, filter projects by tool, and find experience, skills, certificates and contact links. Navy, blue and gold, with a dot chart that reshapes from raw to modelled to charted.">
+  <meta name="description" content="Tableau Developer and Analytics Engineer in Noida, India. 4+ years in BI, 50+ dashboards, and the data models and pipelines behind them.">
+  <meta property="og:title" content="Jaideep Gupta, Tableau Developer and Analytics Engineer">
+  <meta property="og:description" content="Client work, dashboards and data platforms.">
+  <meta property="og:type" content="website">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
-<body data-theme="dark">
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top navy">
+    <a class="name" href="#home">Jaideep Gupta</a>
+    <nav aria-label="Sections">
+      <a href="#client-work">Client work</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn cv" href="Jaideep_Gupta_CV.pdf">Download CV</a>
+  </header>
 
-  <!-- Topbar -->
-  <div class="topbar">
-    <div class="socials">
-      <a href="mailto:jaideepg.jg@gmail.com">
-        <img src="https://img.icons8.com/color/24/gmail-new.png" alt="Gmail" /> jaideepg.jg@gmail.com
-      </a>
-      <a href="https://www.linkedin.com/in/guptajaideep" target="_blank">
-        <img src="https://img.icons8.com/color/24/linkedin.png" alt="LinkedIn" /> LinkedIn
-      </a>
-      <a href="https://github.com/Jaideepgupta" target="_blank">
-        <img src="https://img.icons8.com/ios-filled/24/ffffff/github.png" alt="GitHub" /> GitHub
-      </a>
-    </div>
-    <!-- Theme Toggle -->
-    <label class="toggle-switch">
-      <input type="checkbox" id="themeToggle" onchange="toggleTheme()" />
-      <span class="slider"></span>
-    </label>
-  </div>
+  <main id="main">
+    <section class="hero navy" id="home">
+      <div class="intro">
+        <h1>I build Tableau dashboards, and the data models behind them</h1>
+        <p>Tableau Developer and Analytics Engineer with 4+ years in BI, based in Noida, India.</p>
+        <p class="open">Open to Tableau and analytics engineering roles</p>
+        <p class="links"><a class="btn gold" href="#client-work">See client work</a> <a class="btn line" href="https://www.linkedin.com/in/guptajaideep/">LinkedIn</a> <a class="btn line" href="https://github.com/Jaideepgupta">GitHub</a></p>
+      </div>
+      <figure>
+        <svg id="dots" viewBox="0 0 760 500" role="img" aria-label="The same data points shown scattered, arranged in a table, and stacked as a bar chart"></svg>
+        <div class="stages" role="group" aria-label="Show the points as">
+          <button type="button" data-stage="0" aria-pressed="false">Raw</button>
+          <button type="button" data-stage="1" aria-pressed="false">Modelled</button>
+          <button type="button" data-stage="2" aria-pressed="true">Charted</button>
+        </div>
+      </figure>
+    </section>
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#certificates">Certificates</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#resume">Resume</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+    <section class="about" aria-label="About">
+      <p>Most dashboard problems start upstream, in ingestion, modelling and data quality. So I fix the model as well as the chart, and I build tested dbt, Databricks and Kafka pipelines in my own projects.</p>
+      <dl>
+        <div><dt>Dashboards built and maintained</dt><dd>50+</dd></div>
+        <div><dt>Stakeholders using them</dt><dd>40+</dd></div>
+        <div><dt>Average report generation time</dt><dd>8 to 3 min</dd></div>
+      </dl>
+    </section>
 
-  <!-- Sidebar for Skills -->
-  <aside class="skills-sidebar">
-    <h2>Skills & Tools</h2>
-    <div class="skills">
-      <div class="card"><span class="card-icon">📊</span> <strong>Visualization:</strong> Power BI, Tableau</div>
-      <div class="card"><span class="card-icon">🧑‍💻</span> <strong>Languages:</strong> Python, R</div>
-      <div class="card"><span class="card-icon">🗄️</span> <strong>Databases:</strong> MySQL, MongoDB</div>
-      <div class="card"><span class="card-icon">📈</span> <strong>Stat Tools:</strong> Excel, SPSS, SAS, STATA</div>
-      <div class="card"><span class="card-icon">🧰</span> <strong>Others:</strong> Notion, Mixpanel, JMP, Gretl</div>
-    </div>
-  </aside>
+    <section class="work" id="client-work">
+      <div class="head">
+        <h2>Client work</h2>
+        <p>Four projects from my current role at Kloudrac Group. Client names and data are left out.</p>
+      </div>
+      <article class="lead">
+        <div>
+          <p class="sector">Real estate</p>
+          <h3>Sales reporting that finally matched</h3>
+          <p>An existing AWS pipeline fed Tableau dashboards whose numbers did not match, because the data model was incorrect.</p>
+          <p>I redesigned the PostgreSQL layer as a star schema and wrote the SQL for 4 fact and 5 dimension tables, with SCD Type 2 on the sales user. That fixed the numbers at the source and gave the client one view with global date filters and a 5-level sales hierarchy.</p>
+          <p class="tools">PostgreSQL on Amazon RDS, SQL, Tableau</p>
+        </div>
+        <div class="flow">
+          <div class="was"><h4>Already in place</h4>
+            <ol><li><b>Salesforce</b> 15+ extracts, 6 times a day</li><li><b>Amazon S3</b> raw files</li><li><b>PostgreSQL</b> on Amazon RDS</li></ol></div>
+          <div class="mine"><h4>What I built</h4>
+            <div class="star">
+              <div><h5>4 facts</h5><ul><li>Bookings</li><li>Agreements</li><li>Collections</li><li>Site visits</li></ul></div>
+              <div><h5>5 dimensions</h5><ul><li>Date</li><li>Project</li><li class="scd">Sales user <span>SCD Type 2</span></li><li>Buyer</li><li>Flat</li></ul></div>
+            </div>
+            <p><b>Tableau</b> one view, 5-level sales hierarchy</p></div>
+        </div>
+      </article>
+      <div class="cases">
+        <article>
+          <p class="big"><b>9</b> dashboard pages, in client use</p>
+          <p class="sector">Pharma</p>
+          <h3>ERP and CRM reporting</h3>
+          <p>The connection to the client's Navision ERP failed on NTLM authentication. I worked with the ERP developer to get a new OData endpoint, arranged read-only Salesforce access and corrected its table relationships.</p>
+          <p>The pages cover purchases, vendors, batch expiry, sales and inventory.</p>
+          <p class="tools">Microsoft Navision, OData, Salesforce, Tableau Cloud</p>
+        </article>
+        <article>
+          <p class="big"><b>8</b> hospitals sharing 6 KPIs</p>
+          <p class="sector">Healthcare</p>
+          <h3>Doctor-referral analytics app</h3>
+          <p>A hospital group needed to track its referral program across field teams. I built a 5-page Tableau app covering 30K+ visits, 3.8K referrals and 45+ reps.</p>
+          <p>It has hospital-to-user drill-down, month-on-month comparison and chatbot outreach tracking.</p>
+          <p class="tools">Tableau</p>
+        </article>
+        <article>
+          <p class="big"><b>6</b> sections on live client data</p>
+          <p class="sector">Real estate</p>
+          <h3>Tableau Agent and Pulse solution</h3>
+          <p>A property client wanted to use Tableau Agent on its own sales data. I arranged a read-only Salesforce integration user, then used the agent to create calculations, dashboards and Pulse metrics.</p>
+          <p>I presented the working solution to the client.</p>
+          <p class="tools">Tableau Agent, Tableau Pulse, Salesforce</p>
+        </article>
+      </div>
+    </section>
 
-  <!-- Main Content -->
-  <main>
-    <!-- Hero -->
-    <header class="hero full-height">
+    <section class="projects" id="projects">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Personal work you can open, with the code on GitHub.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" data-filter="all" aria-pressed="true">All <span>12</span></button>
+        <button type="button" data-filter="data-engineering" aria-pressed="false">Data engineering <span>2</span></button>
+        <button type="button" data-filter="tableau" aria-pressed="false">Tableau <span>3</span></button>
+        <button type="button" data-filter="power-bi" aria-pressed="false">Power BI <span>2</span></button>
+        <button type="button" data-filter="python" aria-pressed="false">Python <span>2</span></button>
+        <button type="button" data-filter="more" aria-pressed="false">More <span>3</span></button>
+      </div>
+      <div class="grid">
+        <article class="card feature" data-group="data-engineering">
+          <a class="shot" href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone" tabindex="-1" aria-hidden="true"><img src="assets/img/atliq.webp" width="1337" height="764" alt="AtliQ Commerce executive sales dashboard in Power BI"></a>
+          <div>
+            <h3>AtliQ Commerce: batch and streaming data platform</h3>
+            <p>An end-to-end platform, from an OLTP source to a tested Gold star schema and an executive dashboard.</p>
+            <ul>
+              <li><b>Batch:</b> metadata-driven ADF ingestion, incremental MERGE into Silver, dbt Gold</li>
+              <li><b>Streaming:</b> Kafka and Structured Streaming with watermarking and deduplication</li>
+              <li><b>Reliability:</b> 13 dbt models and 18 tests run in CI, and revenue reconciles to source</li>
+            </ul>
+            <p class="tools">Azure SQL, Azure Data Factory, Databricks, dbt, Kafka, Airflow, Microsoft Fabric, Power BI</p>
+            <p class="links"><a class="btn" href="https://github.com/Jaideepgupta/AtliQ-Commerce-End-to-End-Capstone" aria-label="View code: AtliQ Commerce">View code</a></p>
+          </div>
+          <img class="arch" src="assets/img/atliq-architecture.svg" width="1000" height="340" alt="Batch: Azure SQL to ADF to Bronze, Silver on Databricks, Gold in dbt, Power BI. Streaming: Kafka to Structured Streaming, run by Airflow." loading="lazy">
+        </article>
+        <article class="card" data-group="tableau">
+          <a class="shot" href="https://public.tableau.com/app/profile/jaideep.gupta7070/viz/PharmacyDashboard_5_17696851082490/PharmacyPerformance" tabindex="-1" aria-hidden="true"><img src="assets/img/pharmacy.webp" width="1400" height="787" alt="Pharmacy sales performance dashboard in Tableau" loading="lazy"></a>
+          <h3>Pharmacy Sales Dashboard</h3>
+          <p>Eight views for sales managers: rep performance, doctor engagement, effort against output, target achievement and call outcomes.</p>
+          <p class="tools">Tableau, Excel</p>
+          <p class="links"><a class="btn" href="https://public.tableau.com/app/profile/jaideep.gupta7070/viz/PharmacyDashboard_5_17696851082490/PharmacyPerformance" aria-label="Open dashboard: Pharmacy Sales Dashboard">Open dashboard</a>
+          <a class="txt" href="https://github.com/Jaideepgupta/Pharmacy-sales-dashboard" aria-label="View code: Pharmacy Sales Dashboard">View code</a></p>
+        </article>
+        <article class="card" data-group="power-bi">
+          <a class="shot" href="https://app.powerbi.com/view?r=eyJrIjoiMzBiNWE5NTgtYWRkYi00MmZlLWE3NmQtMzIzYmJmNzQzMWFkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" tabindex="-1" aria-hidden="true"><img src="assets/img/bi360.webp" width="1400" height="768" alt="Business Insights 360 sales view in Power BI" loading="lazy"></a>
+          <h3>Business Insights 360</h3>
+          <p>Finance, sales, marketing, supply chain and executive views across 27+ markets, on a star schema of 1M+ transactions.</p>
+          <p class="tools">Power BI, DAX, SQL, Excel</p>
+          <p class="links"><a class="btn" href="https://app.powerbi.com/view?r=eyJrIjoiMzBiNWE5NTgtYWRkYi00MmZlLWE3NmQtMzIzYmJmNzQzMWFkIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" aria-label="Open dashboard: Business Insights 360">Open dashboard</a>
+          <a class="txt" href="https://github.com/Jaideepgupta/Business_Insights_360" aria-label="View code: Business Insights 360">View code</a></p>
+        </article>
+        <article class="card" data-group="tableau">
+          <a class="shot" href="https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant" tabindex="-1" aria-hidden="true"><img src="assets/img/tableau-mcp.webp" width="1000" height="562" alt="Illustrated example: asked which region drives the rise in returns, the assistant answers West, up from 9.4% to 13.0%" loading="lazy"></a>
+          <h3>Tableau MCP Analytics Assistant</h3>
+          <p>Ask in plain English and get answers from Tableau&#x27;s governed data sources. The model picks fields and filters but never rewrites a metric. A golden-answer suite checks the demo numbers against Tableau.</p>
+          <p class="tools">Python, Model Context Protocol, Tableau Cloud, Claude API, pytest</p>
+          <p class="links"><a class="btn" href="https://github.com/Jaideepgupta/tableau-mcp-analytics-assistant" aria-label="View code: Tableau MCP Analytics Assistant">View code</a></p>
+        </article>
+        <article class="card" data-group="data-engineering">
+          <a class="shot" href="https://github.com/Jaideepgupta/Healthcare-Data-Platform" tabindex="-1" aria-hidden="true"><img src="assets/img/healthcare-architecture.svg" width="1000" height="562" alt="Healthcare Data Platform: ten CSV files to Bronze, dbt staging, intermediate and marts, and a star schema with encounter and billing facts" loading="lazy"></a>
+          <h3>Healthcare Data Platform</h3>
+          <p>Ten synthetic hospital datasets modelled into a star schema with 24 dbt models and 20 tests. Facts are aggregated before joining, so nothing is counted twice. The Azure setup follows a community tutorial; the dbt project is my own extension.</p>
+          <p class="tools">Databricks, Delta Lake, Unity Catalog, dbt, ADLS Gen2</p>
+          <p class="links"><a class="btn" href="https://github.com/Jaideepgupta/Healthcare-Data-Platform" aria-label="View code: Healthcare Data Platform">View code</a></p>
+        </article>
+        <article class="card" data-group="tableau">
+          <a class="shot" href="https://india-analytics-portfolio.vercel.app" tabindex="-1" aria-hidden="true"><img src="assets/img/india-analytics.webp" width="1000" height="562" alt="Manufacturing Command Center, one of eight industry apps" loading="lazy"></a>
+          <h3>India Analytics Portfolio</h3>
+          <p>32 dashboards across 8 industry apps, built as Tableau data apps and also published as a website. Forecasting, what-if sliders and lakh/crore formatting, on synthetic data.</p>
+          <p class="tools">Tableau Extensions API, JavaScript, Python, Vercel</p>
+          <p class="links"><a class="btn" href="https://india-analytics-portfolio.vercel.app" aria-label="Open demo: India Analytics Portfolio">Open demo</a>
+          <a class="txt" href="https://github.com/Jaideepgupta/Tableau-data-app" aria-label="View code: India Analytics Portfolio">View code</a></p>
+        </article>
+        <article class="card" data-group="python">
+          <a class="shot" href="https://jaideepgupta-customer-churn-intelligence---predictiv-app-qaupr1.streamlit.app/" tabindex="-1" aria-hidden="true"><img src="assets/img/churn.webp" width="1000" height="562" alt="Customer churn dashboard, executive overview" loading="lazy"></a>
+          <h3>Customer Churn Intelligence</h3>
+          <p>Predicts churn for 10,000 synthetic SaaS accounts from product usage and ticket sentiment, and sizes the revenue at risk. Deployed as an app, with 50 tests.</p>
+          <p class="tools">Python, scikit-learn, NLP, Streamlit, pytest</p>
+          <p class="links"><a class="btn" href="https://jaideepgupta-customer-churn-intelligence---predictiv-app-qaupr1.streamlit.app/" aria-label="Open app: Customer Churn Intelligence">Open app</a>
+          <a class="txt" href="https://github.com/Jaideepgupta/Customer-Churn-Intelligence---Predictive-Analytics---NLP" aria-label="View code: Customer Churn Intelligence">View code</a></p>
+        </article>
+        <article class="card" data-group="power-bi">
+          <a class="shot" href="https://github.com/Jaideepgupta/Healthkart-Dashboard" tabindex="-1" aria-hidden="true"><img src="assets/img/campaign.webp" width="1400" height="784" alt="Influencer campaign performance dashboard in Power BI" loading="lazy"></a>
+          <h3>Influencer Campaign Performance</h3>
+          <p>Revenue, spend, return on ad spend and payouts by influencer, platform and product, on synthetic data generated in Python.</p>
+          <p class="tools">Power BI, DAX, Python, Faker</p>
+          <p class="links"><a class="btn" href="https://github.com/Jaideepgupta/Healthkart-Dashboard" aria-label="View code: Influencer Campaign Performance">View code</a></p>
+        </article>
+        <article class="card" data-group="python">
+          <a class="shot" href="https://github.com/Jaideepgupta/hospitality-eda-atliq-hotels" tabindex="-1" aria-hidden="true"><img src="assets/img/hotels.webp" width="1000" height="562" alt="Weekday and weekend hotel occupancy by city" loading="lazy"></a>
+          <h3>AtliQ Hotels: Hospitality EDA</h3>
+          <p>About 134K bookings across four cities: occupancy, realised revenue, cancellations, channel mix and ratings, turned into recommendations.</p>
+          <p class="tools">Python, Pandas, NumPy, Matplotlib, Seaborn</p>
+          <p class="links"><a class="btn" href="https://github.com/Jaideepgupta/hospitality-eda-atliq-hotels" aria-label="View code: AtliQ Hotels: Hospitality EDA">View code</a></p>
+        </article>
+        <article class="card" data-group="more">
+          <a class="shot" href="https://jaideepgupta.github.io/ae-daily/" tabindex="-1" aria-hidden="true"><img src="assets/img/ae-daily.webp" width="1000" height="562" alt="AE Daily grading a SQL answer as correct" loading="lazy"></a>
+          <h3>AE Daily</h3>
+          <p>An offline practice app for analytics engineering interviews. SQL and Python answers run and are graded in the browser. 126 questions, every reference answer tested in CI.</p>
+          <p class="tools">JavaScript, WebAssembly, SQLite, Python</p>
+          <p class="links"><a class="btn" href="https://jaideepgupta.github.io/ae-daily/" aria-label="Open app: AE Daily">Open app</a>
+          <a class="txt" href="https://github.com/Jaideepgupta/ae-daily" aria-label="View code: AE Daily">View code</a></p>
+        </article>
+        <article class="card" data-group="more">
+          <a class="shot" href="https://github.com/Jaideepgupta/Videoscribe" tabindex="-1" aria-hidden="true"><img src="assets/img/videoscribe.webp" width="1000" height="562" alt="VideoScribe transcript view with a sample transcript" loading="lazy"></a>
+          <h3>VideoScribe</h3>
+          <p>Turns a video link or upload into clean, searchable text. FastAPI hands jobs to Celery workers for audio extraction and speech-to-text.</p>
+          <p class="tools">FastAPI, Celery, Redis, PostgreSQL, Next.js, Docker</p>
+          <p class="links"><a class="btn" href="https://github.com/Jaideepgupta/Videoscribe" aria-label="View code: VideoScribe">View code</a></p>
+        </article>
+        <article class="card" data-group="more">
+          <a class="shot" href="https://jaideepgupta.github.io/brsr-esg-data-story/" tabindex="-1" aria-hidden="true"><img src="assets/img/brsr.webp" width="1000" height="562" alt="BRSR / ESG Data Story contents page" loading="lazy"></a>
+          <h3>BRSR / ESG Data Story</h3>
+          <p>An interactive walkthrough of ESG data for 99 companies: Spearman correlation with Holm correction, Poisson regression, robust standard errors and ANOVA.</p>
+          <p class="tools">Statistics, Excel, SPSS, HTML</p>
+          <p class="links"><a class="btn" href="https://jaideepgupta.github.io/brsr-esg-data-story/" aria-label="Open story: BRSR / ESG Data Story">Open story</a>
+          <a class="txt" href="https://github.com/Jaideepgupta/brsr-esg-data-story" aria-label="View code: BRSR / ESG Data Story">View code</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="experience" id="experience">
+      <h2>Experience</h2>
+      <ol class="jobs">
+        <li>
+          <div><h3>Tableau Developer</h3><p>Kloudrac Group</p><p class="when">Aug 2025 to present</p></div>
+          <ul><li>Delivered Tableau analytics for 11 client engagements across 6+ industries, including 20+ dashboards used by 35+ business users for daily decisions.</li><li>Cut average report generation time from 8 minutes to 3 by optimizing calculated fields, parameters and filters.</li><li>Built 6 Tableau Next proofs of concept on Salesforce Data Cloud, contributing to 4 new client pitches.</li><li>Built a hospital CRM analytics suite covering lead conversion, patient funnel, booking revenue and inventory.</li></ul>
+        </li>
+        <li>
+          <div><h3>Data Analyst</h3><p>Freelance</p><p class="when">Sep 2024 to Aug 2025</p></div>
+          <ul><li>Delivered 9 end-to-end analytics projects across 4 industries in Tableau and Power BI.</li><li>Moved clients' recurring Excel reports to interactive revenue, retention and lead-conversion dashboards.</li><li>Trained 20+ professionals and students in SQL, Tableau and Power BI.</li></ul>
+        </li>
+        <li>
+          <div><h3>Associate Solution Leader</h3><p>Brane Enterprises</p><p class="when">Jan 2024 to Sep 2024</p></div>
+          <ul><li>Led BI and reporting projects for 2 enterprise clients, from requirements to stakeholder sign-off.</li><li>Standardized KPI definitions into one analytics framework used across 3 departments.</li></ul>
+        </li>
+        <li>
+          <div><h3>Subject Matter Expert, then Product Analyst</h3><p>TutorBin</p><p class="when">Jun 2022 to Dec 2023</p></div>
+          <ul><li>Found a 22% drop-off at onboarding in Mixpanel, leading to UX changes.</li><li>Built dashboards tracking 12K+ daily active users, 30-day retention and conversion.</li><li>Mentored 100+ learners in statistics, SQL, Power BI and Tableau, and managed 6 interns.</li></ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="skills" id="skills">
       <div>
-        <img src="banner.png" alt="Jaideep Gupta" class="avatar" />
-        <h1>Jaideep Gupta</h1>
-        <p class="tagline">सर्वं डेटा माया अस्ति – Everything is an illusion… of data.</p>
-        <a href="#projects" class="btn">View Projects</a>
+        <h2>Skills</h2>
+        <dl>
+          <div><dt>BI and visualization</dt><dd>Tableau Desktop, Cloud, Prep, Pulse and Next; Tableau Agent; Power BI; DAX; Excel</dd></div>
+          <div><dt>SQL and data modelling</dt><dd>PostgreSQL, MySQL, window functions, query optimization, dimensional modelling, star schema, SCD Type 2</dd></div>
+          <div><dt>Analytics engineering</dt><dd>dbt, ELT, data quality testing, reconciliation, Git, GitHub Actions</dd></div>
+          <div><dt>Data engineering and cloud</dt><dd>Databricks, PySpark, Delta Lake, Kafka, Airflow, Azure Data Factory, Microsoft Fabric, Snowflake, Amazon RDS, Salesforce Data Cloud</dd></div>
+          <div><dt>AI and integration</dt><dd>Model Context Protocol, Claude API, OData APIs, Salesforce, Microsoft Navision</dd></div>
+          <div><dt>Python and product analytics</dt><dd>Pandas, NumPy, SciPy, scikit-learn, statistical modelling, funnel and cohort analysis, Mixpanel</dd></div>
+        </dl>
       </div>
-    </header>
-
-    <!-- About -->
-    <section id="about">
-      <h2>About Me</h2>
-      <p>I’m a freelance data analyst passionate about using statistics and visualization tools to bring stories to life. Skilled in Excel, Power BI, Tableau, R, Python, SQL, and more.</p>
-    </section>
-
-    <!-- Certificates -->
-    <section id="certificates">
-      <h2>Certificates</h2>
-      <div class="certificates">
-        <a href="https://codebasics.io/certificate/CB-49-112295" target="_blank" class="card">
-          <h3>Get Job Ready: Power BI Data Analytics for All Levels 3.0</h3>
-          <p>Codebasics — CB-49-112295</p>
-        </a>
-        <a href="https://codebasics.io/certificate/CB-50-112295" target="_blank" class="card">
-          <h3>SQL Beginner to Advanced For Data Professionals</h3>
-          <p>Codebasics — CB-50-112295</p>
-        </a>
-        <a href="https://codebasics.io/certificate/CB-51-112295" target="_blank" class="card">
-          <h3>Excel:Mother of Business Intelligence</h3>
-          <p>Codebasics — CB-51-112295</p>
-        </a>
-        <a href="https://certificates.mavenanalytics.io/0f33dc45-329a-4d97-8c64-409626d67d87" target="_blank" class="card">
-          <h3>Maven Analytics</h3>
-          <p>Excel Specialist Certification</p>
-        </a>
-        <a href="https://drive.google.com/file/d/1GOeUIZT_Tzk0YqikX7Ik-ymLZMsUC1wC/view" target="_blank" class="card">
-          <h3>Data Scientist with R Track</h3>
-          <p>Google Drive Certificate</p>
-        </a>
+      <div>
+        <h2>Certificates</h2>
+        <ul class="certs">
+          <li><span>Python: Beginner to Advanced for Data Professionals</span> <time>Sep 2026</time></li>
+          <li><span>Soft Skills Bootcamp: Communication, Productivity &amp; Personal Branding</span> <time>Aug 2026</time></li>
+          <li><span>Data Engineering Basics for Data Analysts</span> <time>Mar 2026</time></li>
+          <li><span>Microsoft Fabric Mini: For Data Analysts</span> <time>Aug 2025</time></li>
+          <li><span>Tableau Mini</span> <time>Aug 2025</time></li>
+          <li><span>SQL Beginner to Advanced for Data Professionals</span> <time>May 2025</time></li>
+          <li><span>Get Job Ready: Power BI Data Analytics for All Levels (with Fabric Basics)</span> <time>Jan 2025</time></li>
+          <li><span>Excel: Mother of Business Intelligence</span> <time>Oct 2024</time></li>
+        </ul>
+        <p>All from Codebasics. <a href="https://codebasics.io/portfolio/Jaideep-Gupta">View them on my Codebasics page</a></p>
+        <h2>Education</h2>
+        <ul class="certs">
+          <li><span>M.Sc. Economics, IIT Roorkee</span> <time>2017 to 2019</time></li>
+          <li><span>B.Sc. Statistics &amp; Mathematics, CSJMU</span> <time>2014 to 2017</time></li>
+        </ul>
       </div>
     </section>
-
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <a href="https://github.com/Jaydee778/Business_Insights_360" target="_blank" class="card">
-          <h3>Power BI Sales Dashboard</h3>
-          <p>Interactive dashboards to uncover key sales insights and KPIs.</p>
-        </a>
-        <a href="https://github.com/Jaydee778/Excel-Sales-Analytics" target="_blank" class="card">
-          <h3>Excel Financial Report</h3>
-          <p>Created profit/loss and market performance dashboards in Excel.</p>
-        </a>
-        <a href="https://github.com/Jaideepgupta/sales-dashboard-tableau" target="_blank" class="card">
-          <h3>sales-dashboard-tableau</h3>
-          <p>Data story showing trends in sales.</p>
-        </a>
-        <a href="https://github.com/Jaydee778/Casino-Odyssey/tree/main" target="_blank" class="card">
-          <h3>Python Casino Games</h3>
-          <p>Fun and interactive probability-based casino game simulations.</p>
-        </a>
-        <a href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w" target="_blank" class="card">
-          <h3>Stats with JD – YouTube</h3>
-          <p>Educational videos on statistics, SPSS, Excel, and Python for learners.</p>
-        </a>
-      </div>
-    </section>
-
-    <!-- Resume -->
-    <section id="resume">
-      <h2>Resume</h2>
-      <iframe src="Jaideep_Gupta.pdf" width="100%" height="500px" style="border: none; border-radius: 10px;"></iframe>
-      <a class="btn" href="CV_Jaideep_Gupta.pdf" download>📄 Download Resume</a>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Contact Me</h2>
-      <form action="https://formspree.io/f/mwkgygvr" method="POST">
-        <input type="text" name="name" placeholder="Your Name" required />
-        <input type="email" name="email" placeholder="Your Email" required />
-        <textarea name="message" rows="5" placeholder="Your Message"></textarea>
-        <button class="btn" type="submit">Send Message</button>
-      </form>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <p>© Jaideep Gupta 2025 • <a href="https://github.com/Jaideepgupta" target="_blank">GitHub</a></p>
-    </footer>
   </main>
+
+  <footer class="navy" id="contact">
+    <h2>Hiring for Tableau or analytics engineering?</h2>
+    <a class="mail" href="mailto:jaideepg.jg@gmail.com">jaideepg.jg@gmail.com</a>
+    <p class="links">
+      <a class="btn gold" href="Jaideep_Gupta_CV.pdf">Download CV</a>
+      <a class="btn line" href="https://www.linkedin.com/in/guptajaideep/">LinkedIn</a>
+      <a class="btn line" href="https://github.com/Jaideepgupta">GitHub</a>
+      <a class="btn line" href="https://public.tableau.com/app/profile/jaideep.gupta7070/vizzes">Tableau Public</a>
+      <a class="btn line" href="https://www.youtube.com/channel/UCMU9RMjwpglKIhV7HZ0m_5w">YouTube</a>
+    </p>
+  </footer>
+  <script src="assets/site.js"></script>
 </body>
 </html>
